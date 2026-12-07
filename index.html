@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinoo Education</title>
+<meta name="description" content="Pinoo Docs ve Pinoo Kontrol Merkezi">
+<link rel="icon" href="assets/favicon.png">
+<style>
+:root {
+  --green: #8cc63f; --green-dark: #4e7f14; --green-soft: #eef7e2;
+  --orange: #f7931e; --orange-dark: #b45f00; --orange-soft: #fff3e4;
+  --ink: #1f2a1a; --muted: #5b6656; --line: #e3eadb;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Nunito", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  color: var(--ink); line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column;
+  background: linear-gradient(160deg, #f6fbef 0%, #ffffff 50%, #fff6ea 100%);
+}
+a { color: inherit; }
+header { background: #fff; border-bottom: 4px solid var(--green); }
+.wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; padding-bottom: 12px; }
+header img { display: block; height: 52px; width: auto; }
+.langs { display: flex; gap: 4px; background: var(--green-soft); border-radius: 999px; padding: 4px; }
+.langs button { font: inherit; font-weight: 700; font-size: 14px; border: 0; background: transparent; color: var(--green-dark); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.langs button[aria-pressed="true"] { background: var(--orange); color: #fff; }
+main { flex: 1; }
+.hero { text-align: center; padding-top: 48px; padding-bottom: 32px; }
+h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.15; font-weight: 800; }
+.hero p { margin: 12px auto 0; max-width: 560px; color: var(--muted); font-size: 18px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; padding-bottom: 56px; }
+.card {
+  position: relative; display: flex; flex-direction: column; background: #fff; overflow: hidden;
+  border: 1px solid var(--line); border-top: 6px solid var(--green); border-radius: 20px;
+  transition: transform .18s, box-shadow .18s;
+}
+.card.app { border-top-color: var(--orange); }
+.card:hover, .card:focus-within { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(31, 42, 26, .13); }
+.visual { height: 220px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 20px; background: var(--green-soft); }
+.app .visual { background: var(--orange-soft); }
+.boards img { width: 31%; height: 100%; object-fit: contain; }
+.screen img { max-width: 100%; max-height: 100%; border-radius: 12px; box-shadow: 0 8px 22px rgba(0, 0, 0, .18); }
+.body { flex: 1; display: flex; flex-direction: column; padding: 22px 24px 24px; }
+h2 { font-size: 26px; font-weight: 800; }
+.body p { color: var(--muted); margin-top: 8px; }
+.actions { padding-top: 20px; }
+.btn { display: inline-block; text-decoration: none; font-weight: 800; color: #fff; background: var(--green-dark); border-radius: 999px; padding: 11px 24px; }
+.app .btn { background: var(--orange-dark); }
+/* Kartın tamamı tıklanabilir; mağaza rozetleri bunun üstünde kalır */
+.btn::after { content: ""; position: absolute; inset: 0; }
+.btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.stores { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.stores a { display: block; border-radius: 8px; }
+.stores a:hover { filter: brightness(1.15); }
+.stores img { display: block; height: 36px; width: auto; }
+footer { border-top: 1px solid var(--line); background: #fff; color: var(--muted); font-size: 14px; text-align: center; padding: 18px 20px; }
+@media (max-width: 480px) { header img { height: 40px; } .visual { height: 180px; } }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover, .card:focus-within { transform: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <img src="assets/pinoo-logo.png" alt="Pinoo Education">
+    <nav class="langs" aria-label="Language">
+      <button type="button" data-lang="tr" lang="tr" title="Türkçe" aria-pressed="true">TR</button>
+      <button type="button" data-lang="en" lang="en" title="English" aria-pressed="false">EN</button>
+      <button type="button" data-lang="fr" lang="fr" title="Français" aria-pressed="false">FR</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1 data-t="title">Pinoo ile kodla, üret, keşfet</h1>
+    <p data-t="lead">Kart rehberleri ve kontrol uygulaması tek yerde.</p>
+  </section>
+
+  <section class="cards">
+    <article class="card">
+      <div class="visual boards">
+        <img src="assets/kart-esp32.webp" alt="Pinoo ESP32">
+        <img src="assets/kart-moto.webp" alt="Pinoo Moto">
+        <img src="assets/kart-pi.webp" alt="Pinoo Pi">
+      </div>
+      <div class="body">
+        <h2>Pinoo Docs</h2>
+        <p data-t="docsText">Pinoo Moto, Pi, ESP32 ve iot.pinoo.io için adım adım rehberler, bağlantı şemaları ve örnek kodlar.</p>
+        <div class="actions">
+          <a class="btn" id="docs-link" href="https://pinoo-education.github.io/pinoo-docs/tr/" data-t="docsButton">Dokümanları aç</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card app">
+      <div class="visual screen">
+        <img src="assets/pcc-ekran.webp" data-alt="appAlt" alt="Pinoo Kontrol Merkezi sürüş ekranı">
+      </div>
+      <div class="body">
+        <h2 data-t="appName">Pinoo Kontrol Merkezi</h2>
+        <p data-t="appText">Pinoo kartını telefondan, tabletten veya tarayıcıdan kontrol et: araç sür, LED yak, ses çal.</p>
+        <div class="actions">
+          <a class="btn" href="https://pinoo-education.github.io/pinoo-control-center/" data-t="appButton">Web'de aç</a>
+          <div class="stores">
+            <a id="play-link" href="https://play.google.com/store/apps/details?id=io.pinoo.controlcenterapp&hl=tr">
+              <img id="play-badge" src="assets/store/Badge_GetItOnGP_trtr_Digital_Fullcolor_GooglePlay.svg" alt="Google Play">
+            </a>
+            <a id="apple-link" href="https://apps.apple.com/tr/app/pinoo-control-center/id6756493443?l=tr">
+              <img id="apple-badge" src="assets/store/Download_on_the_App_Store_Badge_TR_RGB_blk_100217.svg" alt="App Store">
+            </a>
+            <a href="https://appgallery.huawei.com/app/C116452269">
+              <img id="gallery-badge" src="assets/store/AppGallery-Siyah-TR.png" alt="Huawei AppGallery">
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer>© Pinoo Education</footer>
+
+<script>
+(function () {
+  var texts = {
+    tr: {
+      title: "Pinoo ile kodla, üret, keşfet",
+      lead: "Kart rehberleri ve kontrol uygulaması tek yerde.",
+      docsText: "Pinoo Moto, Pi, ESP32 ve iot.pinoo.io için adım adım rehberler, bağlantı şemaları ve örnek kodlar.",
+      docsButton: "Dokümanları aç",
+      appName: "Pinoo Kontrol Merkezi",
+      appText: "Pinoo kartını telefondan, tabletten veya tarayıcıdan kontrol et: araç sür, LED yak, ses çal.",
+      appButton: "Web'de aç",
+      appAlt: "Pinoo Kontrol Merkezi sürüş ekranı",
+      description: "Pinoo Docs ve Pinoo Kontrol Merkezi",
+      playBadge: "assets/store/Badge_GetItOnGP_trtr_Digital_Fullcolor_GooglePlay.svg",
+      appleBadge: "assets/store/Download_on_the_App_Store_Badge_TR_RGB_blk_100217.svg",
+      galleryBadge: "assets/store/AppGallery-Siyah-TR.png",
+      apple: "https://apps.apple.com/tr/app/pinoo-control-center/id6756493443?l=tr"
+    },
+    en: {
+      title: "Code, build and explore with Pinoo",
+      lead: "Board guides and the control app in one place.",
+      docsText: "Step-by-step guides, wiring diagrams and sample code for Pinoo Moto, Pi, ESP32 and iot.pinoo.io.",
+      docsButton: "Open the docs",
+      appName: "Pinoo Control Center",
+      appText: "Control your Pinoo board from a phone, tablet or browser: drive a car, light LEDs, play sounds.",
+      appButton: "Open on the web",
+      appAlt: "Pinoo Control Center driving screen",
+      description: "Pinoo Docs and Pinoo Control Center",
+      playBadge: "assets/store/Badge_GetItOnGP_enus_Digital_Fullcolor_GooglePlay.svg",
+      appleBadge: "assets/store/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg",
+      galleryBadge: "assets/store/AppGallery-Siyah-EN.png",
+      apple: "https://apps.apple.com/us/app/pinoo-control-center/id6756493443"
+    },
+    fr: {
+      title: "Codez, créez et explorez avec Pinoo",
+      lead: "Les guides des cartes et l'application de contrôle au même endroit.",
+      docsText: "Guides pas à pas, schémas de câblage et exemples de code pour Pinoo Moto, Pi, ESP32 et iot.pinoo.io.",
+      docsButton: "Ouvrir la documentation",
+      appName: "Pinoo Control Center",
+      appText: "Pilotez votre carte Pinoo depuis un téléphone, une tablette ou un navigateur : conduisez une voiture, allumez des LED, jouez des sons.",
+      appButton: "Ouvrir sur le web",
+      appAlt: "Écran de conduite de Pinoo Control Center",
+      description: "Pinoo Docs et Pinoo Control Center",
+      playBadge: "assets/store/Badge_GetItOnGP_frfr_Digital_Fullcolor_GooglePlay.svg",
+      appleBadge: "assets/store/Download_on_the_App_Store_Badge_FR_RGB_blk_100517.svg",
+      galleryBadge: "assets/store/AppGallery-Siyah-FR.png",
+      apple: "https://apps.apple.com/fr/app/pinoo-control-center/id6756493443"
+    }
+  };
+
+  function apply(lang) {
+    var t = texts[lang];
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = t[el.dataset.t]; });
+    document.querySelectorAll("[data-alt]").forEach(function (el) { el.alt = t[el.dataset.alt]; });
+    document.querySelector('meta[name="description"]').content = t.description;
+    document.getElementById("docs-link").href = "https://pinoo-education.github.io/pinoo-docs/" + lang + "/";
+    document.getElementById("play-link").href = "https://play.google.com/store/apps/details?id=io.pinoo.controlcenterapp&hl=" + lang;
+    document.getElementById("apple-link").href = t.apple;
+    document.getElementById("play-badge").src = t.playBadge;
+    document.getElementById("apple-badge").src = t.appleBadge;
+    document.getElementById("gallery-badge").src = t.galleryBadge;
+    document.querySelectorAll("[data-lang]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+    });
+  }
+
+  // Öncelik: adresteki ?lang=, önceki seçim, tarayıcı dili
+  var saved = null;
+  try { saved = localStorage.getItem("pinoo-lang"); } catch (e) {}
+  var wanted = [new URLSearchParams(location.search).get("lang"), saved, (navigator.language || "").slice(0, 2).toLowerCase()];
+  var lang = wanted.filter(function (l) { return l && texts.hasOwnProperty(l); })[0] || "en";
+  apply(lang);
+
+  document.querySelectorAll("[data-lang]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      apply(b.dataset.lang);
+      try { localStorage.setItem("pinoo-lang", b.dataset.lang); } catch (e) {}
+      var url = new URL(location.href);
+      url.searchParams.set("lang", b.dataset.lang);
+      history.replaceState(null, "", url);
+    });
+  });
+})();
+</script>
+</body>
+</html>
